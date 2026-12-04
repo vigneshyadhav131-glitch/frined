@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<title>A Web of Birthday Memories</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+:root{--red:#ff1744;--blue:#168cff;--ink:#080b14;--glass:rgba(15,20,38,.72)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#050711;color:#fff;font-family:Poppins,system-ui,sans-serif;overflow-x:hidden}
+#scene{position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 50% 75%,#25102a 0,#0a1022 42%,#03050c 100%);overflow:hidden}
+.city{position:absolute;bottom:0;width:100%;height:32%;background:linear-gradient(transparent,#080b16 35%);display:flex;align-items:end;gap:5px;opacity:.8}
+.building{flex:1;background:linear-gradient(90deg,#10172b,#17213b,#080d1b);height:var(--h);position:relative;box-shadow:inset 0 0 18px #000}
+.building:after{content:"";position:absolute;inset:12px 8px;background:repeating-linear-gradient(90deg,transparent 0 12px,#2a8bff55 13px 15px,transparent 16px 27px),repeating-linear-gradient(0deg,transparent 0 17px,#ff174455 18px 20px,transparent 21px 34px);opacity:.45}
+.webs{position:absolute;inset:0;opacity:.28;background-image:linear-gradient(30deg,transparent 49.7%,#8ebeff 50%,transparent 50.3%),linear-gradient(150deg,transparent 49.7%,#8ebeff 50%,transparent 50.3%),radial-gradient(circle at 50% 0,transparent 0 24%,#8ebeff 24.2% 24.4%,transparent 24.6% 49%,#8ebeff 49.2% 49.4%,transparent 49.6%);background-size:240px 240px;background-position:center top}
+.stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(2px 2px at 80% 65%,#ff476e,transparent),radial-gradient(1px 1px at 35% 75%,#58aaff,transparent);background-size:230px 190px;animation:twinkle 4s infinite alternate}
+@keyframes twinkle{to{opacity:.35;transform:translateY(-8px)}}
+.spider{position:fixed;top:-100px;left:8%;font-size:45px;filter:drop-shadow(0 0 15px var(--red));animation:swing 8s ease-in-out infinite;transform-origin:top center;z-index:-1}
+@keyframes swing{0%,100%{transform:translate(0,0) rotate(-18deg)}50%{transform:translate(120px,70vh) rotate(22deg)}}
+header{min-height:100vh;display:grid;place-items:center;text-align:center;padding:30px 18px;position:relative}
+.hero{max-width:850px;position:relative}
+.eyebrow{font:600 12px Orbitron;letter-spacing:5px;color:#91caff;text-transform:uppercase}
+h1{font:900 clamp(38px,9vw,88px)/1.05 Orbitron;margin:18px 0;text-transform:uppercase;text-shadow:0 0 12px #ff1744,0 0 35px #ff174488,5px 5px 0 #0757a8}
+h1 span{color:#ff315c}
+.hero p{color:#c8d5ed;letter-spacing:1px}
+.btn{border:1px solid #ff476b;background:linear-gradient(120deg,#a9002b,#ff1744);color:white;border-radius:30px;padding:13px 25px;font-weight:700;letter-spacing:1px;box-shadow:0 0 25px #ff174477;cursor:pointer;margin:8px;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 35px #ff1744}
+.btn.secondary{background:linear-gradient(120deg,#064d9e,#168cff);border-color:#63b6ff;box-shadow:0 0 25px #168cff66}
+.panel{width:min(92vw,540px);margin:22px auto;padding:26px 22px;border:1px solid #ff416a88;border-radius:22px;background:linear-gradient(145deg,rgba(48,17,44,.82),rgba(9,22,48,.84));box-shadow:0 0 35px #ff174433,inset 0 0 25px #168cff22;backdrop-filter:blur(12px)}
+.timer{font:700 clamp(28px,8vw,48px) Orbitron;color:#fff;text-shadow:0 0 16px #ff1744;letter-spacing:3px;margin:12px 0}
+.small{font-size:11px;color:#d3c8d7}
+section{padding:80px 18px;min-height:70vh;display:grid;place-items:center;text-align:center}
+h2{font:700 clamp(25px,6vw,44px) Orbitron;text-shadow:0 0 18px #ff1744;margin:0 0 15px}
+.card{max-width:640px;padding:32px 25px;border-radius:24px;background:var(--glass);border:1px solid #ff477577;box-shadow:0 0 40px #ff174433;backdrop-filter:blur(12px);transform-style:preserve-3d}
+.script{font-size:clamp(28px,7vw,48px);font-weight:700;color:#ff8da6;text-shadow:0 0 16px #ff1744}
+.memories{display:grid;gap:12px;max-width:650px;width:100%;margin:20px auto}
+.memory{padding:17px;border-radius:15px;background:linear-gradient(100deg,#4a183d99,#12345b99);border:1px solid #8b91d955;color:#f7eaf1;animation:rise .7s both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+#final{min-height:100vh}
+.hidden{display:none!important}
+input{width:min(80vw,260px);padding:13px;border-radius:12px;border:1px solid #ff4775;background:#080d1b;color:#fff;text-align:center;font-size:18px;letter-spacing:5px;outline:none}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17233b;border:1px solid #ff4775;padding:10px 18px;border-radius:20px;display:none;z-index:10}
+footer{padding:30px;text-align:center;color:#91a0ba;font-size:12px}
+#musicBtn{position:fixed;right:16px;top:16px;z-index:8;border:1px solid #6aaeff;background:#0b1830;color:white;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer}
+#skipEntrance{position:fixed;right:18px;bottom:24px;z-index:40;display:none;border:1px solid #fff;background:#17233beF;color:#fff;border-radius:24px;padding:12px 20px;font-weight:700;cursor:pointer;box-shadow:0 0 18px #168cff88}
+canvas#particles{position:fixed;inset:0;z-index:-2;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="scene"><div class="webs"></div><div class="stars"></div><div class="city" id="city"></div></div>
+<canvas id="particles"></canvas><div class="spider">🕷️</div>
+<audio id="backgroundAudio" src="background.mp3" preload="auto" loop></audio>
+<video id="entranceVideo" class="hidden" playsinline preload="auto" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
+<button id="skipEntrance" type="button">SKIP VIDEO ↠</button>
+<button id="musicBtn" aria-label="Toggle background music" title="Toggle background music">♫</button>
+
+<header id="gate">
+ <div class="hero">
+  <div class="eyebrow">A special mission • classified with love</div>
+  <h1>THE AMAZING<br><span>BIRTHDAY</span></h1>
+  <p>A little surprise is swinging your way…</p>
+  <div class="panel">
+   <div class="small">THE BIG REVEAL BEGINS IN</div>
+   <div class="timer" id="countdown">00 : 00 : 00</div>
+   <div class="small" id="gateNote">The city is waiting for midnight ❤️</div>
+   <div style="margin-top:18px">
+    <input id="password" type="password" inputmode="numeric" maxlength="4" placeholder="PASSWORD" aria-label="Password">
+    <div><button class="btn" id="unlock">UNLOCK THE SURPRISE</button></div>
+    <div class="small">Enter the special code for an early preview</div>
+   </div>
+  </div>
+  <div class="small">Scroll through the city when the surprise is unlocked</div>
+ </div>
+</header>
+
+<main id="content" class="hidden">
+ <section id="birthday">
+  <div class="card">
+   <div class="eyebrow">Your friendly neighbourhood celebration</div>
+   <div class="script">Happy Birthday<br>Thangoo! ❤️</div>
+   <p>Today, the whole city celebrates you.</p>
+   <p>Some people make ordinary days feel extraordinary. You are one of those people. May your life always be full of courage, laughter, kindness and beautiful memories.</p>
+   <p style="color:#ff9db2">With great friendship comes great memories. 🕸️</p>
+   <button class="btn secondary" onclick="document.querySelector('#garden').scrollIntoView({behavior:'smooth'})">ENTER THE MEMORY GARDEN</button>
+  </div>
+ </section>
+
+ <section id="garden">
+  <div style="width:min(92vw,700px)">
+   <div class="eyebrow">A city full of moments</div>
+   <h2>MEMORY GARDEN 🕷️</h2>
+   <p style="color:#c7d5ee">Five little reminders of a friendship worth keeping.</p>
+   <div class="memories">
+    <div class="memory">“Some memories become special because they are made with someone special.” ❤️</div>
+    <div class="memory">“Every little moment with you became a beautiful part of my story.” 🕸️</div>
+    <div class="memory">“Life feels brighter when your memories cross my mind.” ✨</div>
+    <div class="memory">“Among all the memories I have, our friendship is a favourite chapter.” 💙</div>
+    <div class="memory">“If I could relive one moment again, I would choose another day filled with laughter.” 🌹</div>
+   </div>
+   <button class="btn" onclick="document.querySelector('#final').scrollIntoView({behavior:'smooth'})">ONE LAST SURPRISE</button>
+  </div>
+ </section>
+
+ <section id="final">
+  <div class="card">
+   <div class="eyebrow">The final swing</div>
+   <h2>FRIENDS. ALWAYS.</h2>
+   <div class="script">No matter how far…</div>
+   <p>Even a superhero needs people who make life meaningful. Thank you for every smile, every conversation and every memory.</p>
+   <p>Like Spider-Man, may you always find the strength to rise, the courage to keep going, and a reason to smile.</p>
+   <div class="script">Happy Birthday! ❤️</div>
+   <p style="color:#9bcaff">— With friendship, Vignesh</p>
+   <button class="btn" onclick="confettiBurst()">SEND A LITTLE LOVE 🕸️</button>
+  </div>
+ </section>
+</main>
+<footer>Made with friendship • A little web of unforgettable memories</footer>
+<div id="toast"></div>
+
+<script>
+// Midnight release: 5 December 2026 at 00:00 India Standard Time.
+const RELEASE = new Date('2026-12-05T00:00:00+05:30').getTime();
+const PASSWORD = '7373';
+const $ = id => document.getElementById(id);
+const content = $('content'), gate = $('gate');
+function reveal(preview=false){
+ content.classList.remove('hidden');
+ gate.classList.add('hidden');
+ if(preview) toast('Preview unlocked. The surprise is now visible on this device!');
+ else toast('Midnight mission unlocked. Happy Birthday! ❤️');
+}
+function tick(){
+ const left = RELEASE - Date.now();
+ if(left <= 0){$('countdown').textContent='00 : 00 : 00';$('gateNote').textContent='THE CITY IS YOURS. HAPPY BIRTHDAY!';reveal(false);return;}
+ const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
+ $('countdown').textContent=(d?d+'d ':'')+[h,m,s].map(x=>String(x).padStart(2,'0')).join(' : ');
+}
+$('unlock').addEventListener('click',()=>{if($('password').value===PASSWORD)reveal(true);else toast('That code is not correct. Try again.');});
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click();});
+tick();setInterval(tick,1000);
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').style.display='none',2800);}
+
+// Build skyline silhouettes.
+for(let i=0;i<18;i++){const b=document.createElement('div');b.className='building';b.style.setProperty('--h',(70+Math.random()*30)+'%');$('city').appendChild(b);}
+
+// Floating web-like sparks and celebratory particles.
+const canvas=$('particles'),ctx=canvas.getContext('2d');let W,H,parts=[];
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;parts=Array.from({length:75},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+0.5,v:Math.random()*.45+.1,a:Math.random()*6.28}));}
+addEventListener('resize',resize);resize();
+function draw(){ctx.clearRect(0,0,W,H);for(const p of parts){p.y-=p.v;p.x+=Math.sin(p.a+=.01)*.25;if(p.y<0)p.y=H;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=Math.random()>.5?'rgba(255,50,95,.7)':'rgba(90,170,255,.7)';ctx.shadowBlur=12;ctx.shadowColor='#ff1744';ctx.fill();}requestAnimationFrame(draw);}draw();
+function confettiBurst(){for(let i=0;i<90;i++){const el=document.createElement('i');el.textContent=['❤️','🕸️','✨','🕷️'][i%4];el.style.cssText=`position:fixed;z-index:20;left:${Math.random()*100}vw;top:-30px;font-style:normal;font-size:${14+Math.random()*18}px;transition:transform ${2+Math.random()*2}s linear,opacity 3s;`;document.body.appendChild(el);requestAnimationFrame(()=>{el.style.transform=`translate(${Math.random()*180-90}px,110vh) rotate(${Math.random()*720}deg)`;el.style.opacity=0;});setTimeout(()=>el.remove(),4500);}}
+
+// Uploaded background MP3. It plays softly after a visitor's first tap.
+const bgAudio = $('backgroundAudio');
+bgAudio.volume = 0.12;
+let musicOn = false;
+async function startMusic(){
+  try { await bgAudio.play(); musicOn = true; $('musicBtn').textContent='♫'; }
+  catch(e) { toast('Tap the music button once to enable audio.'); }
+}
+function stopMusic(){ bgAudio.pause(); musicOn=false; $('musicBtn').textContent='♪'; }
+
+// Both password preview and public midnight release show the entrance video.
+// Only password preview gets a skip button; public midnight playback is compulsory.
+let entranceMode = 'public';
+let entranceEndedHandler = null;
+function finishEntrance(skipped=false){
+  const video = $('entranceVideo');
+  video.pause();
+  video.classList.add('hidden');
+  video.removeAttribute('src');
+  video.load();
+  $('skipEntrance').style.display='none';
+  if(skipped){ startMusic(); toast('Video skipped. Enjoy the birthday surprise!'); }
+  else { setTimeout(() => { startMusic(); }, 120000); }
+}
+async function playEntranceVideo(preview=false){
+  entranceMode = preview ? 'preview' : 'public';
+  stopMusic();
+  const video = $('entranceVideo');
+  video.src = 'entrance.mp4';
+  video.classList.remove('hidden');
+  video.controls = false;
+  video.muted = false;
+  video.setAttribute('playsinline','');
+  video.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:30;';
+  $('skipEntrance').style.display = preview ? 'block' : 'none';
+  $('skipEntrance').onclick = () => { if(entranceMode === 'preview') finishEntrance(true); };
+  video.onended = () => finishEntrance(false);
+  try {
+    await video.play();
+  } catch(e) {
+    // Autoplay with sound can be blocked by mobile browsers for the midnight timer.
+    // Keep public playback compulsory; a tap starts it. Preview password entry is a user gesture.
+    toast('Tap the screen once to start the entrance video with sound.');
+    const resume = async () => {
+      try { await video.play(); video.removeEventListener('click', resume); }
+      catch(err) { toast('Tap once more to start the entrance video.'); }
+    };
+    video.addEventListener('click', resume);
+  }
+}
+$('musicBtn').addEventListener('click',()=>{if(musicOn)stopMusic();else startMusic();});
+
+// Original countdown callback: video will play on automatic midnight release.
+const originalReveal = reveal;
+reveal = function(preview=false){
+  originalReveal(preview);
+  playEntranceVideo(preview);
+};
+</script>
+</body>
+</html>
